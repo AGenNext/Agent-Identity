@@ -1,0 +1,18 @@
+{
+  "connector": "auth0",
+  "on": "seccft",
+  "action": "verify",
+  "payload": {
+    "log_id": "90020260115093000000000000000000000001223372036854775807",
+    "date": "2026-01-15T09:30:00.000Z",
+    "type": "seccft",
+    "description": "",
+    "client_id": "EXAMPLEclientid0000000000000000",
+    "client_name": "invoice-agent",
+    "audience": "https://api.example.com/",
+    "scope": "invoices:read",
+    "hostname": "example.auth0.com",
+    "ip": "203.0.113.10",
+    "user_agent": "agent-runtime/1.0"
+  }
+}

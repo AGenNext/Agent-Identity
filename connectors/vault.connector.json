@@ -1,0 +1,26 @@
+{
+  "id": "vault",
+  "name": "HashiCorp Vault",
+  "provider": "HashiCorp",
+  "category": "pam",
+  "version": "1.0.0",
+  "docs": "https://developer.hashicorp.com/vault/api-docs",
+  "auth": { "type": "jwt" },
+  "capabilities": ["secrets", "verify", "revoke"],
+  "endpoints": {
+    "jwt_login": "https://{host}/v1/auth/jwt/login",
+    "entities": "https://{host}/v1/identity/entity",
+    "kv": "https://{host}/v1/{mount}/data/{path}",
+    "lease_revoke": "https://{host}/v1/sys/leases/revoke",
+    "token_revoke": "https://{host}/v1/auth/token/revoke"
+  },
+  "events": [
+    { "on": "audit update auth/jwt/login", "action": "verify" },
+    { "on": "audit update auth/token/revoke", "action": "revoke" }
+  ],
+  "mapping": {
+    "entity": "agent_identity",
+    "policy": "access_profile",
+    "kvMount": "safe"
+  }
+}

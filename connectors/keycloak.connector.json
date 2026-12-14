@@ -1,0 +1,29 @@
+{
+  "id": "keycloak",
+  "name": "Keycloak",
+  "provider": "Keycloak (CNCF)",
+  "category": "idp",
+  "version": "1.0.0",
+  "docs": "https://www.keycloak.org/docs-api/latest/rest-api/index.html",
+  "auth": { "type": "oidc", "scopes": ["openid"] },
+  "capabilities": ["provision", "deprovision", "verify", "revoke", "lifecycle_events", "entitlements"],
+  "endpoints": {
+    "issuer": "https://{host}/realms/{realm}",
+    "clients": "https://{host}/admin/realms/{realm}/clients",
+    "service_account_user": "https://{host}/admin/realms/{realm}/clients/{id}/service-account-user",
+    "roles": "https://{host}/admin/realms/{realm}/roles",
+    "admin_events": "https://{host}/admin/realms/{realm}/admin-events",
+    "events": "https://{host}/admin/realms/{realm}/events"
+  },
+  "events": [
+    { "on": "admin-event CREATE CLIENT", "action": "provision" },
+    { "on": "admin-event UPDATE CLIENT (enabled=false)", "action": "revoke" },
+    { "on": "admin-event DELETE CLIENT", "action": "deprovision" },
+    { "on": "CLIENT_LOGIN", "action": "verify" }
+  ],
+  "mapping": {
+    "client": "agent_identity",
+    "clientRole": "entitlement",
+    "realmRole": "role"
+  }
+}

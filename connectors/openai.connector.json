@@ -1,0 +1,42 @@
+{
+  "id": "openai",
+  "name": "OpenAI Platform",
+  "provider": "OpenAI",
+  "category": "runtime",
+  "version": "1.0.0",
+  "docs": "https://platform.openai.com/docs/api-reference/administration",
+  "auth": {
+    "type": "api_key"
+  },
+  "capabilities": [
+    "provision",
+    "deprovision",
+    "revoke",
+    "lifecycle_events",
+    "usage"
+  ],
+  "endpoints": {
+    "service_accounts": "https://api.openai.com/v1/organization/projects/{project_id}/service_accounts",
+    "project_api_keys": "https://api.openai.com/v1/organization/projects/{project_id}/api_keys",
+    "audit_logs": "https://api.openai.com/v1/organization/audit_logs",
+    "usage": "https://api.openai.com/v1/organization/usage/completions"
+  },
+  "events": [
+    {
+      "on": "service_account.created",
+      "action": "provision"
+    },
+    {
+      "on": "api_key.deleted",
+      "action": "revoke"
+    },
+    {
+      "on": "service_account.deleted",
+      "action": "deprovision"
+    }
+  ],
+  "mapping": {
+    "serviceAccount": "agent_identity",
+    "project": "source"
+  }
+}

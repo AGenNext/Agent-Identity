@@ -1,0 +1,27 @@
+{
+  "id": "litellm",
+  "name": "LiteLLM Proxy",
+  "provider": "LiteLLM (BerriAI)",
+  "category": "runtime",
+  "version": "1.0.0",
+  "docs": "https://docs.litellm.ai/docs/proxy/virtual_keys",
+  "auth": {
+    "type": "api_key"
+  },
+  "capabilities": [
+    "provision",
+    "revoke",
+    "usage"
+  ],
+  "endpoints": {
+    "key_generate": "https://{host}/key/generate",
+    "key_info": "https://{host}/key/info",
+    "key_block": "https://{host}/key/block",
+    "key_delete": "https://{host}/key/delete",
+    "spend_logs": "https://{host}/spend/logs"
+  },
+  "mapping": {
+    "virtualKey": "account",
+    "proxy": "source"
+  }
+}

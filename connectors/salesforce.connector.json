@@ -1,0 +1,32 @@
+{
+  "id": "salesforce",
+  "name": "Salesforce",
+  "provider": "Salesforce",
+  "category": "saas",
+  "version": "1.0.0",
+  "docs": "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/",
+  "auth": {
+    "type": "oauth2",
+    "scopes": [
+      "api",
+      "refresh_token"
+    ]
+  },
+  "capabilities": [
+    "provision",
+    "deprovision",
+    "entitlements",
+    "attributes"
+  ],
+  "endpoints": {
+    "token": "https://{instance}.my.salesforce.com/services/oauth2/token",
+    "users": "https://{instance}.my.salesforce.com/services/data/v{version}/sobjects/User",
+    "permission_sets": "https://{instance}.my.salesforce.com/services/data/v{version}/sobjects/PermissionSet",
+    "permission_set_assignments": "https://{instance}.my.salesforce.com/services/data/v{version}/sobjects/PermissionSetAssignment"
+  },
+  "mapping": {
+    "User": "account",
+    "PermissionSet": "access_profile",
+    "PermissionSetGroup": "role"
+  }
+}

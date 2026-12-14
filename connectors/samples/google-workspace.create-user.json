@@ -1,0 +1,30 @@
+{
+  "connector": "google-workspace",
+  "on": "CREATE_USER",
+  "action": "provision",
+  "payload": {
+    "kind": "admin#reports#activity",
+    "id": {
+      "time": "2026-01-15T09:30:00.000Z",
+      "uniqueQualifier": "-1234567890123456789",
+      "applicationName": "admin",
+      "customerId": "C0example"
+    },
+    "actor": {
+      "email": "admin@example.com",
+      "profileId": "100000000000000000001"
+    },
+    "events": [
+      {
+        "type": "USER_SETTINGS",
+        "name": "CREATE_USER",
+        "parameters": [
+          {
+            "name": "USER_EMAIL",
+            "value": "invoice-agent@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

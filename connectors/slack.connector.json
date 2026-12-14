@@ -1,0 +1,41 @@
+{
+  "id": "slack",
+  "name": "Slack",
+  "provider": "Slack (Salesforce)",
+  "category": "saas",
+  "version": "1.0.0",
+  "docs": "https://api.slack.com/admins/audit-logs-call",
+  "auth": {
+    "type": "oauth2",
+    "scopes": [
+      "auditlogs:read"
+    ]
+  },
+  "capabilities": [
+    "lifecycle_events",
+    "entitlements"
+  ],
+  "endpoints": {
+    "audit_logs": "https://api.slack.com/audit/v1/logs",
+    "scim_users": "https://api.slack.com/scim/v2/Users"
+  },
+  "events": [
+    {
+      "on": "app_installed",
+      "action": "provision"
+    },
+    {
+      "on": "app_scopes_expanded",
+      "action": "update_entitlements"
+    },
+    {
+      "on": "app_uninstalled",
+      "action": "deprovision"
+    }
+  ],
+  "mapping": {
+    "app": "agent_identity",
+    "scope": "entitlement",
+    "workspace": "source"
+  }
+}
