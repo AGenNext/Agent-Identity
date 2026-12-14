@@ -1,0 +1,19 @@
+{
+  "connector": "keycloak",
+  "on": "admin-event CREATE CLIENT",
+  "action": "provision",
+  "payload": {
+    "time": 1768469400000,
+    "realmId": "agents",
+    "authDetails": {
+      "realmId": "master",
+      "clientId": "33333333-3333-4333-8333-333333333333",
+      "userId": "44444444-4444-4444-8444-444444444444",
+      "ipAddress": "203.0.113.10"
+    },
+    "operationType": "CREATE",
+    "resourceType": "CLIENT",
+    "resourcePath": "clients/55555555-5555-4555-8555-555555555555",
+    "representation": "{\"clientId\":\"invoice-agent\",\"enabled\":true,\"serviceAccountsEnabled\":true,\"publicClient\":false}"
+  }
+}

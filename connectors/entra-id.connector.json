@@ -1,0 +1,29 @@
+{
+  "id": "entra-id",
+  "name": "Microsoft Entra ID",
+  "provider": "Microsoft",
+  "category": "idp",
+  "version": "1.0.0",
+  "docs": "https://learn.microsoft.com/en-us/graph/api/overview",
+  "auth": { "type": "oauth2", "scopes": ["https://graph.microsoft.com/.default"] },
+  "capabilities": ["provision", "deprovision", "revoke", "lifecycle_events", "entitlements", "access_review", "attributes"],
+  "endpoints": {
+    "issuer": "https://login.microsoftonline.com/{tenant}/v2.0",
+    "service_principals": "https://graph.microsoft.com/v1.0/servicePrincipals",
+    "app_role_assignments": "https://graph.microsoft.com/v1.0/servicePrincipals/{id}/appRoleAssignments",
+    "access_reviews": "https://graph.microsoft.com/v1.0/identityGovernance/accessReviews/definitions",
+    "directory_audits": "https://graph.microsoft.com/v1.0/auditLogs/directoryAudits"
+  },
+  "events": [
+    { "on": "Add service principal", "action": "provision" },
+    { "on": "Add app role assignment to service principal", "action": "update_entitlements" },
+    { "on": "Update service principal (accountEnabled=false)", "action": "revoke" },
+    { "on": "Remove service principal", "action": "deprovision" }
+  ],
+  "mapping": {
+    "servicePrincipal": "agent_identity",
+    "appRoleAssignment": "entitlement",
+    "extensionProperty": "schema_attribute",
+    "accessReviewScheduleDefinition": "access_review"
+  }
+}

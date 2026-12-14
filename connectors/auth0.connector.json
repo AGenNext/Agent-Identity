@@ -1,0 +1,31 @@
+{
+  "id": "auth0",
+  "name": "Auth0",
+  "provider": "Okta (Auth0)",
+  "category": "idp",
+  "version": "1.0.0",
+  "docs": "https://auth0.com/docs/api/management/v2",
+  "auth": {
+    "type": "oauth2",
+    "scopes": ["read:clients", "create:clients", "update:clients", "delete:clients", "read:client_grants", "read:logs"]
+  },
+  "capabilities": ["provision", "deprovision", "verify", "lifecycle_events", "entitlements"],
+  "endpoints": {
+    "issuer": "https://{tenant}.auth0.com/",
+    "clients": "https://{tenant}.auth0.com/api/v2/clients",
+    "client_grants": "https://{tenant}.auth0.com/api/v2/client-grants",
+    "resource_servers": "https://{tenant}.auth0.com/api/v2/resource-servers",
+    "logs": "https://{tenant}.auth0.com/api/v2/logs"
+  },
+  "events": [
+    { "on": "sapi Create a client", "action": "provision" },
+    { "on": "sapi Create client grant", "action": "update_entitlements" },
+    { "on": "seccft", "action": "verify" },
+    { "on": "sapi Delete a client", "action": "deprovision" }
+  ],
+  "mapping": {
+    "client": "agent_identity",
+    "clientGrant": "entitlement",
+    "resourceServer": "source"
+  }
+}

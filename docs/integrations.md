@@ -18,17 +18,31 @@ concepts to model terms. `scripts/validate_connectors.py` validates every manife
 | [`sailpoint`](../connectors/sailpoint.connector.json) | iga | sources/accounts/entitlements/access-profiles/roles, certifications→`access_review` |
 | [`cyberark`](../connectors/cyberark.connector.json) | pam | safes→`safe`, accounts→`account` |
 | [`scim-agentic`](../connectors/scim.connector.json) | scim | `AgenticIdentity`→`agent_identity`, SCIM lifecycle→flows |
+| [`entra-id`](../connectors/entra-id.connector.json) | idp | service principals→`agent_identity`, app role assignments→`entitlement`, access reviews→`access_review`, directory audit events→flows |
+| [`auth0`](../connectors/auth0.connector.json) | idp | clients→`agent_identity`, client grants→`entitlement`, APIs→`source`, tenant log events→flows |
+| [`keycloak`](../connectors/keycloak.connector.json) | idp | clients→`agent_identity`, client roles→`entitlement`, realm roles→`role`, admin events→flows |
+| [`vault`](../connectors/vault.connector.json) | pam | entities→`agent_identity`, policies→`access_profile`, KV mounts→`safe`, audit entries→flows |
 
 **Categories:** `idp`, `iga`, `pam`, `saas`, `runtime`, `finance`, `mcp`, `scim`.
 **Capabilities:** provision, deprovision, verify, revoke, lifecycle_events, entitlements,
 access_review, attributes, secrets, sessions, payments.
+
+### Sample payloads
+
+[`connectors/samples/`](../connectors/samples/) holds one example provider event per connector
+(`<connector>.<event>.json`). Each file wraps the provider's payload with the `connector` id,
+the event name (`on`) and the flow it should trigger (`action`); the validator fails if that
+pair is not declared in the connector's `events`. Use them as fixtures when building a
+webhook or log-stream adapter. The payloads are illustrative, with placeholder ids and hosts —
+check field names against the provider's current docs before relying on them.
 
 ### Add a connector
 
 1. Copy an existing `*.connector.json` and edit `id`, `provider`, `category`, `auth`,
    `capabilities`, `endpoints`, `events`, and `mapping`.
 2. Make sure every `mapping` value is a real model term (the validator enforces this).
-3. `python scripts/validate_connectors.py`.
+3. Add a sample event under `connectors/samples/` for at least one declared event.
+4. `python scripts/validate_connectors.py`.
 
 ## MCP server
 
