@@ -1,0 +1,41 @@
+{
+  "connector": "slack",
+  "on": "app_installed",
+  "action": "provision",
+  "payload": {
+    "id": "0123a45b-6c7d-8900-e12f-3456789gh0i1",
+    "date_create": 1768469400,
+    "action": "app_installed",
+    "actor": {
+      "type": "user",
+      "user": {
+        "id": "W0EXAMPLE1",
+        "name": "Example Admin",
+        "email": "admin@example.com"
+      }
+    },
+    "entity": {
+      "type": "app",
+      "app": {
+        "id": "A0EXAMPLE1",
+        "name": "invoice-agent",
+        "is_distributed": false,
+        "is_directory_approved": false,
+        "scopes": [
+          "chat:write",
+          "channels:read"
+        ]
+      }
+    },
+    "context": {
+      "location": {
+        "type": "workspace",
+        "id": "T0EXAMPLE1",
+        "name": "Example",
+        "domain": "example"
+      },
+      "ua": "agent-runtime/1.0",
+      "ip_address": "203.0.113.10"
+    }
+  }
+}

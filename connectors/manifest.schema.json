@@ -34,7 +34,7 @@
       "items": {
         "type": "string",
         "enum": ["provision", "deprovision", "verify", "revoke", "lifecycle_events",
-                 "entitlements", "access_review", "attributes", "secrets", "sessions", "payments"]
+                 "entitlements", "access_review", "attributes", "secrets", "sessions", "payments", "usage"]
       }
     },
     "endpoints": {

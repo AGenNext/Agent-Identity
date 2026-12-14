@@ -1,0 +1,26 @@
+{
+  "id": "servicenow",
+  "name": "ServiceNow",
+  "provider": "ServiceNow",
+  "category": "saas",
+  "version": "1.0.0",
+  "docs": "https://developer.servicenow.com/dev.do",
+  "auth": {
+    "type": "oauth2"
+  },
+  "capabilities": [
+    "provision",
+    "deprovision",
+    "entitlements"
+  ],
+  "endpoints": {
+    "token": "https://{instance}.service-now.com/oauth_token.do",
+    "users": "https://{instance}.service-now.com/api/now/table/sys_user",
+    "roles": "https://{instance}.service-now.com/api/now/table/sys_user_role",
+    "user_roles": "https://{instance}.service-now.com/api/now/table/sys_user_has_role"
+  },
+  "mapping": {
+    "sys_user": "account",
+    "sys_user_role": "role"
+  }
+}

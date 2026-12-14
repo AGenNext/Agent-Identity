@@ -22,14 +22,22 @@ concepts to model terms. `scripts/validate_connectors.py` validates every manife
 | [`auth0`](../connectors/auth0.connector.json) | idp | clients→`agent_identity`, client grants→`entitlement`, APIs→`source`, tenant log events→flows |
 | [`keycloak`](../connectors/keycloak.connector.json) | idp | clients→`agent_identity`, client roles→`entitlement`, realm roles→`role`, admin events→flows |
 | [`vault`](../connectors/vault.connector.json) | pam | entities→`agent_identity`, policies→`access_profile`, KV mounts→`safe`, audit entries→flows |
+| [`google-workspace`](../connectors/google-workspace.connector.json) | idp | users→`agent_identity`, custom schemas→`schema_attribute`, groups→`role`, admin audit events→flows |
+| [`github-enterprise`](../connectors/github-enterprise.connector.json) | saas | app installations→`agent_identity`, permissions→`entitlement`, organizations→`source`, installation webhooks→flows |
+| [`salesforce`](../connectors/salesforce.connector.json) | saas | users→`account`, permission sets→`access_profile`, permission set groups→`role` |
+| [`slack`](../connectors/slack.connector.json) | saas | apps→`agent_identity`, scopes→`entitlement`, workspaces→`source`, audit log actions→flows |
+| [`servicenow`](../connectors/servicenow.connector.json) | saas | `sys_user`→`account`, `sys_user_role`→`role` |
+| [`litellm`](../connectors/litellm.connector.json) | runtime | virtual keys→`account`, proxy→`source`, spend logs for usage |
+| [`openai`](../connectors/openai.connector.json) | runtime | service accounts→`agent_identity`, projects→`source`, audit log events→flows, usage API |
+| [`anthropic`](../connectors/anthropic.connector.json) | runtime | API keys→`account`, workspaces→`source`, usage report API |
 
 **Categories:** `idp`, `iga`, `pam`, `saas`, `runtime`, `finance`, `mcp`, `scim`.
 **Capabilities:** provision, deprovision, verify, revoke, lifecycle_events, entitlements,
-access_review, attributes, secrets, sessions, payments.
+access_review, attributes, secrets, sessions, payments, usage.
 
 ### Sample payloads
 
-[`connectors/samples/`](../connectors/samples/) holds one example provider event per connector
+[`connectors/samples/`](../connectors/samples/) holds one example provider event for each newer connector that declares `events`
 (`<connector>.<event>.json`). Each file wraps the provider's payload with the `connector` id,
 the event name (`on`) and the flow it should trigger (`action`); the validator fails if that
 pair is not declared in the connector's `events`. Use them as fixtures when building a

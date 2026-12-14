@@ -14,8 +14,9 @@ trail — grounded in the OpenID Foundation's *Identity Management for Agentic A
   access reviews, plus flows, queries, and seeds.
 - **Grounded vocabulary** — `vocabulary/` (machine-readable) + `docs/agent-identity-glossary.md`
   (plain English), kept in sync and source-cited by `scripts/validate_lifecycle.py`.
-- **Integrations** — declarative connector manifests (`connectors/`) for Okta, Microsoft
-  Entra ID, Auth0, Keycloak, SailPoint, CyberArk, HashiCorp Vault, and SCIM, plus an MCP server (`mcp/`). See [`docs/integrations.md`](docs/integrations.md).
+- **Integrations** — declarative connector manifests (`connectors/`) for identity providers,
+  governance, vaults, SaaS apps and model runtimes (16 so far, from Okta and Entra ID to
+  OpenAI and Anthropic), plus an MCP server (`mcp/`). See [`docs/integrations.md`](docs/integrations.md).
 - **Site** — `site/`: the story (Web 1.0 → the agentic web), docs, API, SDK, security, and the
   design system; deployed via GitHub Pages.
 - **Tests & CI** — a SurrealDB integration suite (`tests/integration/`) and validation/release

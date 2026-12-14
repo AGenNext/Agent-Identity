@@ -1,0 +1,46 @@
+{
+  "id": "github-enterprise",
+  "name": "GitHub Enterprise",
+  "provider": "GitHub",
+  "category": "saas",
+  "version": "1.0.0",
+  "docs": "https://docs.github.com/en/enterprise-cloud@latest/rest",
+  "auth": {
+    "type": "jwt"
+  },
+  "capabilities": [
+    "provision",
+    "deprovision",
+    "revoke",
+    "lifecycle_events",
+    "entitlements"
+  ],
+  "endpoints": {
+    "installations": "https://api.github.com/app/installations",
+    "installation_tokens": "https://api.github.com/app/installations/{installation_id}/access_tokens",
+    "audit_log": "https://api.github.com/enterprises/{enterprise}/audit-log"
+  },
+  "events": [
+    {
+      "on": "installation.created",
+      "action": "provision"
+    },
+    {
+      "on": "installation.new_permissions_accepted",
+      "action": "update_entitlements"
+    },
+    {
+      "on": "installation.suspend",
+      "action": "revoke"
+    },
+    {
+      "on": "installation.deleted",
+      "action": "deprovision"
+    }
+  ],
+  "mapping": {
+    "installation": "agent_identity",
+    "permission": "entitlement",
+    "organization": "source"
+  }
+}

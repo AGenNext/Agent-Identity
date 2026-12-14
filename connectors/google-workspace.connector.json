@@ -1,0 +1,48 @@
+{
+  "id": "google-workspace",
+  "name": "Google Workspace",
+  "provider": "Google",
+  "category": "idp",
+  "version": "1.0.0",
+  "docs": "https://developers.google.com/admin-sdk/directory/reference/rest",
+  "auth": {
+    "type": "oauth2",
+    "scopes": [
+      "https://www.googleapis.com/auth/admin.directory.user",
+      "https://www.googleapis.com/auth/admin.directory.group",
+      "https://www.googleapis.com/auth/admin.reports.audit.readonly"
+    ]
+  },
+  "capabilities": [
+    "provision",
+    "deprovision",
+    "revoke",
+    "lifecycle_events",
+    "attributes"
+  ],
+  "endpoints": {
+    "users": "https://admin.googleapis.com/admin/directory/v1/users",
+    "groups": "https://admin.googleapis.com/admin/directory/v1/groups",
+    "schemas": "https://admin.googleapis.com/admin/directory/v1/customer/{customer}/schemas",
+    "admin_activities": "https://admin.googleapis.com/admin/reports/v1/activity/users/all/applications/admin"
+  },
+  "events": [
+    {
+      "on": "CREATE_USER",
+      "action": "provision"
+    },
+    {
+      "on": "SUSPEND_USER",
+      "action": "revoke"
+    },
+    {
+      "on": "DELETE_USER",
+      "action": "deprovision"
+    }
+  ],
+  "mapping": {
+    "user": "agent_identity",
+    "schema": "schema_attribute",
+    "group": "role"
+  }
+}
